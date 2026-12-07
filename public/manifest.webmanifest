@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "PT Niskala Jagaddhita Teknokreasi",
+  "short_name": "Niskala",
+  "description": "Mitra transformasi digital, pelatihan, dan penyediaan hardware untuk instansi, sekolah, dan UMKM.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#0a1226",
+  "categories": ["business", "education"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -5,64 +5,66 @@ import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import Toast from '../components/Toast'
 import { CONTACT, maps, mapsEmbed, wa } from '../data/site'
-
-const social = (icon, label, url) => {
-  const hasLink = Boolean(url) && url !== '#'
-  return {
-    icon,
-    label,
-    value: hasLink ? 'Kunjungi profil' : 'Tautan segera hadir',
-    href: hasLink ? url : undefined,
-    external: hasLink,
-    off: !hasLink,
-  }
-}
-
-const INFO = [
-  {
-    icon: 'whatsapp',
-    label: 'WhatsApp',
-    value: CONTACT.waShow,
-    href: wa('Halo PT Niskala Jagaddhita Teknokreasi, saya ingin berkonsultasi.'),
-    external: true,
-  },
-  {
-    icon: 'mail',
-    label: 'Email',
-    value: CONTACT.email,
-    href: 'mailto:' + CONTACT.email,
-  },
-  {
-    icon: 'pin',
-    label: 'Alamat Kantor',
-    value: CONTACT.addr,
-    href: maps(),
-    external: true,
-  },
-  { icon: 'clock', label: 'Jam Layanan', value: CONTACT.hours },
-  social('instagram', 'Instagram', CONTACT.ig),
-  social('linkedin', 'LinkedIn', CONTACT.li),
-]
+import { useLang } from '../i18n/LanguageProvider'
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: '', org: '', service: 'Transformasi Digital', message: '' })
+  const { ui, pages } = useLang()
+  const t = pages.contact
+  const [form, setForm] = useState({ name: '', org: '', service: 'digital', message: '' })
   const [toast, setToast] = useState({ message: '', show: false })
   const toastTimer = useRef(null)
+
+  const social = (icon, label, url) => {
+    const hasLink = Boolean(url) && url !== '#'
+    return {
+      icon,
+      label,
+      value: hasLink ? t.socialValue : t.socialSoon,
+      href: hasLink ? url : undefined,
+      external: hasLink,
+      off: !hasLink,
+    }
+  }
+
+  const INFO = [
+    {
+      icon: 'whatsapp',
+      label: t.labels.whatsapp,
+      value: CONTACT.waShow,
+      href: wa(t.waConsult),
+      external: true,
+    },
+    {
+      icon: 'mail',
+      label: t.labels.email,
+      value: CONTACT.email,
+      href: 'mailto:' + CONTACT.email,
+    },
+    {
+      icon: 'pin',
+      label: t.labels.address,
+      value: CONTACT.addr,
+      href: maps(),
+      external: true,
+    },
+    { icon: 'clock', label: t.labels.hours, value: ui.footer.hours },
+    social('instagram', t.labels.instagram, CONTACT.ig),
+  ]
 
   const showToast = (message) => {
     setToast({ message, show: true })
     clearTimeout(toastTimer.current)
-    toastTimer.current = setTimeout(() => setToast((t) => ({ ...t, show: false })), 2800)
+    toastTimer.current = setTimeout(() => setToast((current) => ({ ...current, show: false })), 2800)
   }
 
-  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
+  const onChange = (e) => setForm((current) => ({ ...current, [e.target.name]: e.target.value }))
 
   const copyAddress = async () => {
     const text = CONTACT.addr
     try {
       if (!navigator.clipboard?.writeText) throw new Error('clipboard tidak tersedia')
       await navigator.clipboard.writeText(text)
-      showToast('Alamat berhasil disalin.')
+      showToast(t.copyOk)
     } catch {
       const area = document.createElement('textarea')
       area.value = text
@@ -72,9 +74,9 @@ export default function Contact() {
       area.select()
       try {
         document.execCommand('copy')
-        showToast('Alamat berhasil disalin.')
+        showToast(t.copyOk)
       } catch {
-        showToast('Alamat: ' + text)
+        showToast(t.copyFail + text)
       }
       document.body.removeChild(area)
     }
@@ -85,28 +87,26 @@ export default function Contact() {
     const name = form.name.trim()
     const message = form.message.trim()
     if (!name || !message) {
-      showToast('Mohon isi nama dan pesan terlebih dahulu.')
+      showToast(t.required)
       return
     }
-    const text = `Halo PT Niskala Jagaddhita Teknokreasi,\nNama: ${name}\nInstansi: ${
+    const service = t.options.find((option) => option.value === form.service)?.label || ''
+    const text = `${t.waIntro}\n${t.waName}: ${name}\n${t.waOrg}: ${
       form.org.trim() || '-'
-    }\nLayanan: ${form.service}\n\n${message}`
-    showToast('Membuka WhatsApp…')
+    }\n${t.waService}: ${service}\n\n${message}`
+    showToast(t.opening)
     setTimeout(() => window.open(wa(text), '_blank', 'noopener'), 500)
   }
 
   return (
     <>
-      <Seo
-        title="Kontak"
-        description="Konsultasi awal gratis. Tulis pesan Anda dan kami akan melanjutkannya lewat WhatsApp."
-      />
+      <Seo title={t.seoTitle} description={t.seoDesc} />
 
       <PageHero
         className="contact-hero"
-        eyebrow="Kontak"
-        title="Mari *berbincang* tentang kebutuhan Anda"
-        desc="Konsultasi awal gratis. Tulis pesan Anda dan kami akan melanjutkannya lewat WhatsApp."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        desc={t.desc}
       />
 
       <section className="sec cream batik">
@@ -115,7 +115,7 @@ export default function Contact() {
             {INFO.map((item, i) => {
               const body = (
                 <>
-                  <span className="ico">
+                  <span className={`ico ico-${item.icon}`}>
                     <Icon name={item.icon} />
                   </span>
                   <span>
@@ -143,7 +143,7 @@ export default function Contact() {
           </div>
 
           <Reveal as="form" dir="r" className="form" onSubmit={onSubmit} noValidate>
-            <h3>Kirim Pesan</h3>
+            <h3>{t.formTitle}</h3>
             <div className="f2">
               <div className="fld">
                 <input
@@ -154,7 +154,7 @@ export default function Contact() {
                   onChange={onChange}
                   required
                 />
-                <label htmlFor="fn">Nama lengkap</label>
+                <label htmlFor="fn">{t.name}</label>
               </div>
               <div className="fld">
                 <input
@@ -164,17 +164,18 @@ export default function Contact() {
                   value={form.org}
                   onChange={onChange}
                 />
-                <label htmlFor="fo">Instansi / Perusahaan</label>
+                <label htmlFor="fo">{t.org}</label>
               </div>
             </div>
             <div className="fld">
               <select id="fs" name="service" value={form.service} onChange={onChange}>
-                <option>Transformasi Digital</option>
-                <option>Pelatihan</option>
-                <option>Penyediaan Hardware</option>
-                <option>Lainnya</option>
+                {t.options.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
-              <label htmlFor="fs">Layanan yang diminati</label>
+              <label htmlFor="fs">{t.service}</label>
             </div>
             <div className="fld">
               <textarea
@@ -185,12 +186,12 @@ export default function Contact() {
                 onChange={onChange}
                 required
               />
-              <label htmlFor="fm">Pesan Anda</label>
+              <label htmlFor="fm">{t.message}</label>
             </div>
             <button className="btn mag" type="submit">
-              Kirim via WhatsApp <Icon name="arrow" />
+              {t.submit} <Icon name="arrow" />
             </button>
-            <p className="note">Pesan akan dibuka di WhatsApp dengan teks yang sudah terisi.</p>
+            <p className="note">{t.note}</p>
           </Reveal>
         </div>
 
@@ -201,13 +202,13 @@ export default function Contact() {
                 <Icon name="pin" />
               </span>
               <div>
-                <small>Lokasi Kantor</small>
-                <h3>Purwakarta, Jawa Barat</h3>
+                <small>{t.mapEyebrow}</small>
+                <h3>{t.mapCity}</h3>
               </div>
             </div>
             <div className="map-actions">
               <button type="button" className="map-copy" onClick={copyAddress}>
-                <Icon name="copy" /> Salin alamat
+                <Icon name="copy" /> {t.copyAddress}
               </button>
               <a
                 className="map-open"
@@ -215,13 +216,13 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Buka di Google Maps <Icon name="arrow" />
+                {t.openMaps} <Icon name="arrow" />
               </a>
             </div>
           </div>
           <div className="map-frame">
             <iframe
-              title="Peta lokasi PT Niskala Jagaddhita Teknokreasi"
+              title={t.mapTitle}
               src={mapsEmbed()}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -232,13 +233,13 @@ export default function Contact() {
               href={maps()}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Buka lokasi kantor di Google Maps"
+              aria-label={t.mapAria}
             />
             <span className="map-badge" aria-hidden="true">
-              <i /> Kantor Pusat
+              <i /> {t.mapBadge}
             </span>
             <span className="map-hint" aria-hidden="true">
-              Buka peta <Icon name="arrow" />
+              {t.mapHint} <Icon name="arrow" />
             </span>
           </div>
           <p className="map-foot">

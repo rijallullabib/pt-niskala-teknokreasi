@@ -1,24 +1,29 @@
 import { Link } from 'react-router-dom'
 import { CONTACT, NAV, maps, wa } from '../data/site'
+import { useLang } from '../i18n/LanguageProvider'
 import Logo from './Logo'
 import Icon from './Icon'
 import PwaInstall from './PwaInstall'
-
-const CONTACT_ITEMS = [
-  { icon: 'whatsapp', text: CONTACT.waShow, href: wa('Halo PT Niskala Jagaddhita Teknokreasi, saya ingin berkonsultasi.'), external: true },
-  { icon: 'mail', text: CONTACT.email, href: 'mailto:' + CONTACT.email },
-  { icon: 'pin', text: CONTACT.addr, href: maps(), external: true },
-  { icon: 'clock', text: CONTACT.hours },
-]
-
-const SOCIALS = [
-  { icon: 'instagram', label: 'Instagram', href: CONTACT.ig },
-  { icon: 'linkedin', label: 'LinkedIn', href: CONTACT.li },
-  { icon: 'whatsapp', label: 'WhatsApp', href: wa('Halo PT Niskala Jagaddhita Teknokreasi, saya ingin berkonsultasi.'), external: true },
-  { icon: 'mail', label: 'Email', href: 'mailto:' + CONTACT.email },
-]
+import LanguageSwitcher from './LanguageSwitcher'
 
 export default function Footer() {
+  const { lang, ui } = useLang()
+  const f = ui.footer
+  const items = NAV[lang]
+
+  const contactItems = [
+    { icon: 'whatsapp', text: CONTACT.waShow, href: wa(f.waConsult), external: true },
+    { icon: 'mail', text: CONTACT.email, href: 'mailto:' + CONTACT.email },
+    { icon: 'pin', text: CONTACT.addr, href: maps(), external: true },
+    { icon: 'clock', text: f.hours },
+  ]
+
+  const socials = [
+    { icon: 'instagram', label: 'Instagram', href: CONTACT.ig },
+    { icon: 'whatsapp', label: 'WhatsApp', href: wa(f.waConsult), external: true },
+    { icon: 'mail', label: 'Email', href: 'mailto:' + CONTACT.email },
+  ]
+
   return (
     <footer className="foot">
       <div className="container">
@@ -31,14 +36,14 @@ export default function Footer() {
                 <small>TEKNOKREASI</small>
               </span>
             </Link>
-            <p className="tag2">Bersama Membangun Kejayaan melalui Inovasi</p>
+            <p className="tag2">{f.tagline}</p>
             <div className="foot-social">
-              {SOCIALS.map((social) => {
+              {socials.map((social) => {
                 const active = social.href && social.href !== '#'
                 return active ? (
                   <a
                     key={social.label}
-                    className="soc"
+                    className={`soc soc-${social.icon}`}
                     href={social.href}
                     aria-label={social.label}
                     {...(social.external || social.href.startsWith('http')
@@ -50,20 +55,21 @@ export default function Footer() {
                 ) : (
                   <span
                     key={social.label}
-                    className="soc off"
-                    aria-label={`${social.label} belum ditautkan`}
-                    title={`${social.label} belum ditautkan`}
+                    className={`soc off soc-${social.icon}`}
+                    aria-label={`${social.label} ${f.unlinked}`}
+                    title={`${social.label} ${f.unlinked}`}
                   >
                     <Icon name={social.icon} />
                   </span>
                 )
               })}
             </div>
+            <LanguageSwitcher variant="footer" />
           </div>
           <div>
-            <h5>Halaman</h5>
+            <h5>{f.pages}</h5>
             <ul>
-              {NAV.map(([to, label]) => (
+              {items.map(([to, label]) => (
                 <li key={to}>
                   <Link to={to}>{label}</Link>
                 </li>
@@ -71,24 +77,24 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h5>Layanan</h5>
+            <h5>{f.services}</h5>
             <ul>
               <li>
-                <Link to="/layanan">Transformasi Digital</Link>
+                <Link to="/layanan">{f.serviceDigital}</Link>
               </li>
               <li>
-                <Link to="/pelatihan">Pelatihan</Link>
+                <Link to="/pelatihan">{f.serviceTraining}</Link>
               </li>
               <li>
-                <Link to="/hardware">Penyediaan Hardware</Link>
+                <Link to="/hardware">{f.serviceHardware}</Link>
               </li>
             </ul>
           </div>
           <div>
-            <h5>Kontak</h5>
+            <h5>{f.contact}</h5>
             <ul className="foot-contact">
-              {CONTACT_ITEMS.map((item) => (
-                <li key={item.text}>
+              {contactItems.map((item) => (
+                <li key={item.text} className={item.icon ? `fc-${item.icon}` : undefined}>
                   <Icon name={item.icon} />
                   {item.href ? (
                     <a href={item.href} {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
@@ -105,7 +111,7 @@ export default function Footer() {
         <div className="copy">
           <span>© {new Date().getFullYear()} PT Niskala Jagaddhita Teknokreasi.</span>
           <span className="copy-right">
-            <span>Purwakarta · Jawa Barat</span>
+            <span>{f.location}</span>
             <PwaInstall />
           </span>
         </div>

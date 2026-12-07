@@ -6,27 +6,31 @@ import TiltCard from '../components/TiltCard'
 import PageHero from '../components/PageHero'
 import CtaBand from '../components/CtaBand'
 import { SERVICES, TIMELINE, FAQ } from '../data/services'
+import { useLang } from '../i18n/LanguageProvider'
 
 export default function Services() {
+  const { lang, pages } = useLang()
+  const t = pages.services
+  const services = SERVICES[lang]
+  const timeline = TIMELINE[lang]
+  const faq = FAQ[lang]
+
   return (
     <>
-      <Seo
-        title="Layanan"
-        description="Enam layanan inti Niskala Jagaddhita Teknokreasi: konsultasi transformasi digital, aplikasi & website, pelatihan, hardware, jaringan & server, serta pemeliharaan."
-      />
+      <Seo title={t.seoTitle} description={t.seoDesc} />
 
       <PageHero
         className="services-hero"
-        eyebrow="Layanan Kami"
-        title="Solusi digital *menyeluruh* untuk organisasi Anda"
-        desc="Enam layanan inti yang saling melengkapi, dapat diambil satu per satu atau sebagai paket terpadu."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        desc={t.desc}
         particles={false}
       />
 
       <section className="sec dark2">
         <div className="container">
           <div className="bento">
-            {SERVICES.map((s, i) => (
+            {services.map((s, i) => (
               <Reveal
                 key={s.title}
                 className={s.size === 's6' ? '' : s.size}
@@ -49,12 +53,12 @@ export default function Services() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              Alur Kolaborasi
+              {t.flowEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Dari *ide* hingga dampak" />
+            <SplitText as="h2" className="h2" text={t.flowTitle} />
           </div>
           <div className="tl">
-            {TIMELINE.map(([title, desc], i) => (
+            {timeline.map(([title, desc], i) => (
               <Reveal dir="l" key={title} delay={i * 0.08}>
                 <h4>{title}</h4>
                 <p>{desc}</p>
@@ -68,12 +72,12 @@ export default function Services() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              FAQ
+              {t.faqEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Pertanyaan yang *sering* diajukan" />
+            <SplitText as="h2" className="h2" text={t.faqTitle} />
           </div>
           <Reveal className="faq">
-            {FAQ.map(([q, a]) => (
+            {faq.map(([q, a]) => (
               <details key={q}>
                 <summary>{q}</summary>
                 <p>{a}</p>
@@ -83,7 +87,7 @@ export default function Services() {
         </div>
       </section>
 
-      <CtaBand title="Ceritakan kebutuhan Anda, kami siapkan solusinya." />
+      <CtaBand title={t.ctaTitle} />
     </>
   )
 }

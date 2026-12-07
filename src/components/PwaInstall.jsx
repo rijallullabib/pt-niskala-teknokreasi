@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageProvider'
 
 export default function PwaInstall() {
   const [prompt, setPrompt] = useState(null)
+  const { ui } = useLang()
 
   useEffect(() => {
     const onPrompt = (e) => {
@@ -29,7 +31,7 @@ export default function PwaInstall() {
         setPrompt(null)
       }}
     >
-      Pasang aplikasi
+      {ui.installApp}
     </button>
   )
 }

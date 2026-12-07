@@ -5,73 +5,74 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import CtaBand from '../components/CtaBand'
-import { TRAINING, TRAINING_FORMATS } from '../data/training'
+import { TRAINING, TRAINING_CATEGORIES, TRAINING_FORMATS } from '../data/training'
 import { wa } from '../data/site'
-
-const TABS = ['Semua', 'Dasar', 'Profesional', 'Korporat']
+import { useLang } from '../i18n/LanguageProvider'
 
 export default function Training() {
   const [filter, setFilter] = useState('Semua')
+  const { lang, pages } = useLang()
+  const t = pages.training
+  const categories = TRAINING_CATEGORIES[lang]
+  const items = TRAINING[lang]
+  const formats = TRAINING_FORMATS[lang]
 
-  const items = useMemo(
-    () => TRAINING.filter((t) => filter === 'Semua' || t.category === filter),
-    [filter]
+  const visible = useMemo(
+    () => items.filter((item) => filter === 'Semua' || item.category === filter),
+    [items, filter]
   )
 
   return (
     <>
-      <Seo
-        title="Pelatihan"
-        description="Program pelatihan digital dari tingkat dasar hingga profesional, termasuk pembuatan kurikulum khusus untuk instansi dan perusahaan."
-      />
+      <Seo title={t.seoTitle} description={t.seoDesc} />
 
       <PageHero
         className="training-hero"
-        eyebrow="Pelatihan"
-        title="Tingkatkan *kompetensi* digital tim Anda"
-        desc="Program pelatihan dari tingkat dasar hingga profesional, termasuk pembuatan kurikulum khusus untuk instansi dan perusahaan."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        desc={t.desc}
         particles={false}
       />
 
       <section className="sec cream">
         <div className="container">
           <div className="tabs rv in">
-            {TABS.map((tab) => (
+            {Object.keys(categories).map((tab) => (
               <button
                 key={tab}
                 className={filter === tab ? 'on' : ''}
                 onClick={() => setFilter(tab)}
                 aria-pressed={filter === tab}
               >
-                {tab}
+                {categories[tab]}
               </button>
             ))}
           </div>
-          <div className="tgrid" key={filter}>
-            {items.map((t, i) => (
-              <article className="tc" key={t.title} style={{ '--d': `${i * 0.06}s` }}>
+          <div className="tgrid" key={`${lang}-${filter}`}>
+            {visible.map((item, i) => (
+              <article className="tc" key={item.title} style={{ '--d': `${i * 0.06}s` }}>
                 <div className="top">
                   <span className="ico">
-                    <Icon name={t.icon} />
+                    <Icon name={item.icon} />
                   </span>
-                  <span className="tag">{t.category}</span>
+                  <span className="tag">{categories[item.category]}</span>
                 </div>
-                <h3>{t.title}</h3>
-                <p>{t.summary}</p>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
                 <div className="meta">
                   <span>
                     <Icon name="clock" />
-                    {t.duration}
+                    {item.duration}
                   </span>
                   <span>
                     <Icon name="users" />
-                    {t.format}
+                    {item.format}
                   </span>
                 </div>
                 <details>
-                  <summary>Lihat materi</summary>
+                  <summary>{t.modules}</summary>
                   <ul>
-                    {t.modules.map((m) => (
+                    {item.modules.map((m) => (
                       <li key={m}>
                         <Icon name="check" />
                         {m}
@@ -83,9 +84,9 @@ export default function Training() {
                   className="lnk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  href={wa('Halo, saya tertarik dengan pelatihan: ' + t.title)}
+                  href={wa(t.waInterest + item.title)}
                 >
-                  Tanya program ini <Icon name="arrow" />
+                  {t.ask} <Icon name="arrow" />
                 </a>
               </article>
             ))}
@@ -97,12 +98,12 @@ export default function Training() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              Format Pelatihan
+              {t.formatsEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Belajar *sesuai* cara Anda" />
+            <SplitText as="h2" className="h2" text={t.formatsTitle} />
           </div>
           <div className="fmt">
-            {TRAINING_FORMATS.map(([icon, title, desc], i) => (
+            {formats.map(([icon, title, desc], i) => (
               <Reveal key={title} delay={i * 0.1}>
                 <Icon name={icon} />
                 <h4>{title}</h4>
@@ -113,7 +114,7 @@ export default function Training() {
         </div>
       </section>
 
-      <CtaBand title="Butuh kurikulum khusus? Kami rancang bersama Anda." button="Rancang Pelatihan" />
+      <CtaBand title={t.ctaTitle} button={t.ctaButton} />
     </>
   )
 }

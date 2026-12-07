@@ -5,34 +5,7 @@ import SplitText from '../components/SplitText'
 import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import CtaBand from '../components/CtaBand'
-
-const NAMES = [
-  ['Niskala', 'Pondasi', 'Suci, jernih, dan berpijak pada nilai luhur. Teknologi yang dibangun dengan integritas.'],
-  ['Jagaddhita', 'Tujuan', 'Kesejahteraan bagi semesta. Setiap solusi diarahkan untuk manfaat bersama.'],
-  ['Teknokreasi', 'Cara', 'Teknologi bertemu kreativitas. Inovasi yang relevan, praktis, dan berdampak.'],
-]
-
-const MISI = [
-  'Menghadirkan pelatihan digital yang praktis, relevan, dan terukur.',
-  'Menyediakan perangkat keras berkualitas dengan layanan instalasi dan purna-jual.',
-  'Mengembangkan solusi digital yang menyederhanakan proses kerja organisasi.',
-  'Menumbuhkan talenta lokal yang siap bersaing di era teknologi.',
-  'Menjunjung integritas, kolaborasi, dan keberlanjutan dalam setiap kerja sama.',
-]
-
-const VALUES = [
-  ['shield', 'Integritas', 'Jujur, transparan, dan bertanggung jawab pada setiap komitmen.'],
-  ['bulb', 'Inovasi', 'Selalu mencari cara baru yang lebih baik dan efisien.'],
-  ['users', 'Kolaborasi', 'Bertumbuh bersama klien dan mitra sebagai satu tim.'],
-  ['leaf', 'Keberlanjutan', 'Solusi yang bertahan lama dan memberi dampak jangka panjang.'],
-]
-
-const LOGO_MEANING = [
-  ['Huruf N', 'Inisial Niskala, kokoh sebagai fondasi dan identitas.'],
-  ['Daun emas', 'Pertumbuhan dan kehidupan, simbol ilmu yang terus tumbuh.'],
-  ['Motif awan', 'Warisan budaya Nusantara yang menjadi akar inovasi.'],
-  ['Orbit & piksel', 'Perputaran inovasi tanpa henti dan semangat digital.'],
-]
+import { useLang } from '../i18n/LanguageProvider'
 
 function FlipCard({ item }) {
   const [flipped, setFlipped] = useState(false)
@@ -54,18 +27,18 @@ function FlipCard({ item }) {
 }
 
 export default function About() {
+  const { pages } = useLang()
+  const t = pages.about
+
   return (
     <>
-      <Seo
-        title="Tentang Kami"
-        description="Niskala Jagaddhita Teknokreasi lahir dari keyakinan bahwa kemajuan teknologi paling bermakna ketika tumbuh dari jati diri dan memberi manfaat bagi banyak orang."
-      />
+      <Seo title={t.seoTitle} description={t.seoDesc} />
 
       <PageHero
         className="about-hero"
-        eyebrow="Tentang Kami"
-        title="Mitra *inovasi* yang berakar pada *budaya*"
-        desc="Niskala Jagaddhita Teknokreasi lahir dari keyakinan bahwa kemajuan teknologi paling bermakna ketika tumbuh dari jati diri dan memberi manfaat bagi banyak orang."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        desc={t.desc}
         particles={false}
       />
 
@@ -73,15 +46,15 @@ export default function About() {
         <div className="container">
           <div className="head">
             <Reveal as="span" className="eyebrow">
-              Makna Nama
+              {t.namesEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Tiga kata, satu *tujuan*" />
+            <SplitText as="h2" className="h2" text={t.namesTitle} />
             <Reveal as="p" className="lead" delay={0.3}>
-              Sentuh atau arahkan kursor pada kartu untuk melihat maknanya.
+              {t.namesLead}
             </Reveal>
           </div>
           <div className="flips">
-            {NAMES.map((item, i) => (
+            {t.names.map((item, i) => (
               <Reveal key={item[0]} delay={i * 0.15}>
                 <FlipCard item={item} />
               </Reveal>
@@ -94,16 +67,15 @@ export default function About() {
         <div className="container vm">
           <div className="sticky">
             <Reveal as="span" className="eyebrow">
-              Visi &amp; Misi
+              {t.vmEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Membangun *kejayaan* lewat inovasi" />
+            <SplitText as="h2" className="h2" text={t.vmTitle} />
             <Reveal as="p" className="lead" delay={0.3}>
-              Visi kami: menjadi mitra terpercaya dalam mewujudkan Indonesia yang berdaya secara
-              digital.
+              {t.vmLead}
             </Reveal>
           </div>
           <ul className="mis">
-            {MISI.map((m, i) => (
+            {t.misi.map((m, i) => (
               <Reveal as="li" dir="r" key={m} delay={i * 0.08}>
                 <b>0{i + 1}</b>
                 <span>{m}</span>
@@ -117,12 +89,12 @@ export default function About() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              Nilai Kami
+              {t.valuesEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Prinsip yang kami *pegang*" />
+            <SplitText as="h2" className="h2" text={t.valuesTitle} />
           </div>
           <Reveal className="vals">
-            {VALUES.map(([icon, title, desc]) => (
+            {t.values.map(([icon, title, desc]) => (
               <div className="val" key={title}>
                 <Icon name={icon} />
                 <h4>{title}</h4>
@@ -140,18 +112,18 @@ export default function About() {
               src="/logo-about.png"
               width="600"
               height="598"
-              alt="Logo resmi PT Niskala Jagaddhita Teknokreasi"
+              alt={t.logoAlt}
               loading="lazy"
               decoding="async"
             />
           </Reveal>
           <div>
             <Reveal as="span" className="eyebrow">
-              Makna Logo
+              {t.logoEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Setiap *elemen* punya cerita" />
+            <SplitText as="h2" className="h2" text={t.logoTitle} />
             <ul className="lm" style={{ marginTop: 30 }}>
-              {LOGO_MEANING.map(([title, desc], i) => (
+              {t.logoMeaning.map(([title, desc], i) => (
                 <Reveal as="li" key={title} delay={i * 0.1}>
                   <i />
                   <div>
@@ -165,7 +137,7 @@ export default function About() {
         </div>
       </section>
 
-      <CtaBand title="Mari berkolaborasi membangun masa depan digital." button="Hubungi Kami" />
+      <CtaBand title={t.ctaTitle} />
     </>
   )
 }

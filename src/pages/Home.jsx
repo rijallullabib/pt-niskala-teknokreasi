@@ -9,45 +9,22 @@ import Counter from '../components/Counter'
 import Steps from '../components/Steps'
 import CtaBand from '../components/CtaBand'
 import { STEPS } from '../data/site'
+import { useLang } from '../i18n/LanguageProvider'
 
-const PILLARS = [
-  {
-    to: '/layanan',
-    icon: 'spark',
-    title: 'Transformasi Digital',
-    desc: 'Konsultasi, pengembangan sistem, dan integrasi teknologi untuk menyederhanakan proses kerja organisasi.',
-    link: 'Lihat layanan',
-  },
-  {
-    to: '/pelatihan',
-    icon: 'cap',
-    title: 'Pelatihan & Kurikulum',
-    desc: 'Program pelatihan dasar hingga profesional, termasuk pembuatan kurikulum khusus untuk tim Anda.',
-    link: 'Lihat program',
-  },
-  {
-    to: '/hardware',
-    icon: 'laptop',
-    title: 'Penyediaan Hardware',
-    desc: 'Komputer, jaringan, server, CCTV, hingga perangkat IoT, lengkap dengan instalasi dan dukungan.',
-    link: 'Lihat katalog',
-  },
-]
-
-const STATS = [
-  [3, '', 'Pilar layanan terpadu'],
-  [8, '', 'Program pelatihan unggulan'],
-  [6, '', 'Kategori perangkat keras'],
-  [100, '%', 'Solusi disesuaikan kebutuhan'],
+const STAT_NUMBERS = [
+  [3, ''],
+  [8, ''],
+  [6, ''],
+  [100, '%'],
 ]
 
 export default function Home() {
+  const { lang, pages } = useLang()
+  const t = pages.home
+
   return (
     <>
-      <Seo
-        title="Transformasi Digital, Pelatihan & Hardware di Purwakarta"
-        description="PT Niskala Jagaddhita Teknokreasi: mitra transformasi digital, pelatihan, dan penyediaan hardware untuk instansi, sekolah, dan UMKM di Purwakarta, Jawa Barat."
-      />
+      <Seo title={t.seoTitle} description={t.seoDesc} />
 
       <section className="hero home-hero dark">
         <div className="home-hero-image" aria-hidden="true">
@@ -69,23 +46,18 @@ export default function Home() {
         <div className="container hero-content">
           <div className="hero-copy">
             <Reveal as="span" className="chip">
-              <Icon name="spark" /> Transformasi Digital untuk Daerah
+              <Icon name="spark" /> {t.chip}
             </Reveal>
-            <SplitText
-              as="h1"
-              className="display"
-              text="Bersama *Membangun* *Kejayaan* melalui *Inovasi*"
-            />
+            <SplitText as="h1" className="display" text={t.title} />
             <Reveal as="p" className="lead" delay={0.5}>
-              PT Niskala Jagaddhita Teknokreasi mendampingi instansi, sekolah, dan pelaku usaha
-              melangkah ke era digital lewat pelatihan tepat sasaran dan perangkat andal.
+              {t.lead}
             </Reveal>
             <Reveal className="cta" delay={0.7}>
               <MagneticButton as={Link} to="/layanan" className="btn">
-                Jelajahi Layanan <Icon name="arrow" />
+                {t.ctaServices} <Icon name="arrow" />
               </MagneticButton>
               <MagneticButton as={Link} to="/kontak" className="btn ghost">
-                <Icon name="play" /> Konsultasi Gratis
+                <Icon name="play" /> {t.ctaConsult}
               </MagneticButton>
             </Reveal>
           </div>
@@ -99,16 +71,15 @@ export default function Home() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              Tiga Pilar Kami
+              {t.pillarsEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Satu mitra untuk *seluruh* perjalanan digital" />
+            <SplitText as="h2" className="h2" text={t.pillarsTitle} />
             <Reveal as="p" className="lead" delay={0.3}>
-              Dari kesiapan sumber daya manusia hingga perangkat yang menopangnya, kami hadir di
-              setiap tahap.
+              {t.pillarsLead}
             </Reveal>
           </div>
           <div className="pillars">
-            {PILLARS.map((p, i) => (
+            {t.pillars.map((p, i) => (
               <Reveal key={p.to} delay={i * 0.15}>
                 <TiltCard as={Link} to={p.to} className="pillar">
                   <span className="ico">
@@ -129,9 +100,9 @@ export default function Home() {
       <section className="sec dark2">
         <div className="container">
           <div className="stats">
-            {STATS.map(([to, suffix, label], i) => (
+            {t.stats.map((label, i) => (
               <Reveal key={label} className="stat" delay={i * 0.1}>
-                <Counter to={to} suffix={suffix} />
+                <Counter to={STAT_NUMBERS[i][0]} suffix={STAT_NUMBERS[i][1]} />
                 <span>{label}</span>
               </Reveal>
             ))}
@@ -143,15 +114,15 @@ export default function Home() {
         <div className="container">
           <div className="head c">
             <Reveal as="span" className="eyebrow">
-              Cara Kerja
+              {t.stepsEyebrow}
             </Reveal>
-            <SplitText as="h2" className="h2" text="Empat langkah menuju *hasil* nyata" />
+            <SplitText as="h2" className="h2" text={t.stepsTitle} />
           </div>
-          <Steps items={STEPS} />
+          <Steps items={STEPS[lang]} />
         </div>
       </section>
 
-      <CtaBand title="Siap memulai transformasi digital bersama kami?" />
+      <CtaBand title={t.ctaTitle} />
     </>
   )
 }

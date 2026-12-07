@@ -109,6 +109,40 @@
   color: var(--gold-2);
   transform: none;
 }
+/* Warna resmi tiap platform */
+.soc.soc-instagram {
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 80%, #4f5bd5 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.soc.soc-whatsapp {
+  background: #25d366;
+  border-color: transparent;
+  color: #fff;
+}
+.soc.soc-mail {
+  background: #ea4335;
+  border-color: transparent;
+  color: #fff;
+}
+.soc.soc-instagram:hover {
+  background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 80%, #4f5bd5 100%);
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-3px) scale(1.06);
+}
+.soc.soc-whatsapp:hover {
+  background: #25d366;
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-3px) scale(1.06);
+}
+.soc.soc-mail:hover {
+  background: #ea4335;
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-3px) scale(1.06);
+}
 .foot-contact li {
   display: flex;
   align-items: flex-start;
@@ -119,6 +153,15 @@
   height: 16px;
   margin-top: 3px;
   color: var(--gold);
+}
+.foot-contact li.fc-whatsapp .ic {
+  color: #25d366;
+}
+.foot-contact li.fc-mail .ic {
+  color: #ea4335;
+}
+.foot-contact li.fc-pin .ic {
+  color: #ea4335;
 }
 .foot-contact a:hover {
   color: var(--gold-2);
@@ -994,8 +1037,8 @@
 
 @media (max-width: 900px) {
   .phero.hardware-hero {
-    min-height: 780px;
-    padding: 140px 0 190px;
+    min-height: 0;
+    padding: 140px 0 80px;
   }
   .phero.hardware-hero .container {
     display: block;
@@ -1008,11 +1051,12 @@
     font-size: clamp(38px, 5.6vw, 50px);
   }
   .phero.hardware-hero .hw-tiles {
-    position: absolute;
-    right: 0;
-    bottom: -170px;
+    position: static;
+    right: auto;
+    bottom: auto;
     width: min(340px, 100%);
-    margin: 0;
+    margin: 34px 0 0;
+    transform: none;
   }
 }
 
@@ -1026,17 +1070,19 @@
       linear-gradient(180deg, rgba(4, 17, 39, 0.18), rgba(4, 17, 39, 0.5));
   }
   .phero.hardware-hero {
-    min-height: 880px;
-    padding: 130px 0 220px;
+    min-height: 0;
+    padding: 118px 0 64px;
   }
   .phero.hardware-hero .h1 {
     font-size: clamp(36px, 8.5vw, 46px);
   }
   .phero.hardware-hero .hw-tiles {
-    right: 50%;
-    bottom: -200px;
-    width: min(320px, 100%);
-    transform: translateX(50%);
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
+    margin: 28px 0 0;
+    transform: none;
   }
   .phero.contact-hero {
     min-height: 680px;
@@ -1047,5 +1093,110 @@
   }
   .phero.contact-hero .h1 {
     font-size: clamp(37px, 8.5vw, 48px);
+  }
+}
+
+/* ---------- Language switcher: gold pill ---------- */
+.lang {
+  --lang-w: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lang-globe {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-2);
+  opacity: 0.9;
+}
+.lang-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 207, 114, 0.45);
+  background: rgba(242, 207, 114, 0.08);
+  box-shadow: inset 0 0 12px rgba(242, 207, 114, 0.06);
+}
+.lang-knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: var(--lang-w);
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--gold), var(--gold-2));
+  box-shadow: 0 4px 12px -4px rgba(242, 207, 114, 0.8);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.lang[data-lang="en"] .lang-knob {
+  transform: translateX(var(--lang-w));
+}
+.lang-opt {
+  position: relative;
+  z-index: 1;
+  width: var(--lang-w);
+  height: 26px;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 999px;
+  color: #dbe2f2;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.lang-opt:hover {
+  color: #fff;
+}
+.lang-opt.on {
+  color: #1b1405;
+}
+.lang-opt:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+}
+
+/* Navbar placement */
+.lang-nav {
+  margin-left: 10px;
+}
+
+/* Drawer placement */
+.lang-drawer {
+  --lang-w: 46px;
+  margin-top: 26px;
+  gap: 12px;
+}
+.lang-drawer .lang-opt {
+  height: 34px;
+  font-size: 13px;
+}
+.lang-drawer .lang-globe {
+  width: 18px;
+  height: 18px;
+}
+
+/* Footer placement */
+.lang-footer {
+  margin-top: 22px;
+}
+.lang-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b7c1db;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-knob {
+    transition: none;
   }
 }

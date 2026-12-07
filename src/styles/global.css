@@ -1608,6 +1608,23 @@
         font-size: 23px;
         flex: none;
       }
+      /* Warna resmi tiap platform */
+      .ci .ico-instagram {
+        background: linear-gradient(135deg, #feda75 0%, #fa7e1e 28%, #d62976 58%, #962fbf 80%, #4f5bd5 100%);
+        color: #fff;
+      }
+      .ci .ico-whatsapp {
+        background: #25d366;
+        color: #fff;
+      }
+      .ci .ico-mail {
+        background: #ea4335;
+        color: #fff;
+      }
+      .ci .ico-pin {
+        background: #ea4335;
+        color: #fff;
+      }
       .ci small {
         display: block;
         color: var(--mut);

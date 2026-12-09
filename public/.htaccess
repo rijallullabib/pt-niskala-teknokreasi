@@ -1,0 +1,24 @@
+# Rewrite SPA untuk hosting Apache / LiteSpeed (Hostinger).
+# Berkas ini otomatis tersalin ke folder hasil build (dist/) saat `npm run build`.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Jangan ganggu berkas dan folder yang benar-benar ada
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Jangan ganggu folder API bila ada
+    RewriteRule ^api/ - [L]
+
+    # Semua alamat lain dilayani oleh aplikasi (index.html)
+    RewriteRule . /index.html [L]
+</IfModule>
+
+# Jangan cache index.html agar pembaruan langsung terlihat
+<IfModule mod_headers.c>
+    <FilesMatch "^index\.html$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
